@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portafolio | Ingeniería de Sistemas</title>
+    
+    <!-- Fuentes: Inter (Similar a SF Pro de Apple) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Iconos: Phosphor Icons (Minimalistas) & Devicon -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+                    },
+                    colors: {
+                        apple: {
+                            light: '#fbfbfd',
+                            dark: '#000000',
+                            cardLight: '#ffffff',
+                            cardDark: '#1c1c1e',
+                            textLight: '#1d1d1f',
+                            textDark: '#f5f5f7',
+                            gray: '#86868b'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* CSS Personalizado para estética Apple */
+        body {
+            background-color: theme('colors.apple.light');
+            color: theme('colors.apple.textLight');
+            transition: background-color 0.4s ease, color 0.4s ease;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .dark body {
+            background-color: theme('colors.apple.dark');
+            color: theme('colors.apple.textDark');
+        }
+
+        /* Barra de navegación "Sticky" con blur */
+        .glass-nav {
+            background-color: rgba(251, 251, 253, 0.7);
+            backdrop-filter: saturate(180%) blur(20px);
+            -webkit-backdrop-filter: saturate(180%) blur(20px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            transition: background-color 0.4s ease, border-color 0.4s ease;
+        }
+
+        .dark .glass-nav {
+            background-color: rgba(0, 0, 0, 0.7);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* Animaciones Scroll-triggered */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Tarjetas de tecnología */
+        .tech-card {
+            background-color: theme('colors.apple.cardLight');
+            transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.4s ease;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02), 0 1px 3px rgba(0,0,0,0.02);
+        }
+        
+        .tech-card:hover {
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05), 0 4px 8px rgba(0,0,0,0.03);
+        }
+
+        .dark .tech-card {
+            background-color: theme('colors.apple.cardDark');
+            box-shadow: none;
+        }
+
+        .dark .tech-card:hover {
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        /* Iconos monocromáticos forzados para estilo minimalista */
+        .tech-icon i {
+            color: theme('colors.apple.textLight') !important;
+            transition: color 0.4s ease;
+        }
+        .dark .tech-icon i {
+            color: theme('colors.apple.textDark') !important;
+        }
+        
+        /* Ocultar barra de desplazamiento para limpieza extrema */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #d1d1d6; border-radius: 10px; }
+        .dark ::-webkit-scrollbar-thumb { background: #48484a; }
+    </style>
+</head>
+<body class="antialiased bg-[#fbfbfd] text-[#1d1d1f] dark:bg-[#000000] dark:text-[#f5f5f7] selection:bg-blue-200 selection:text-blue-900 dark:selection:bg-blue-800 dark:selection:text-blue-100 transition-colors duration-400">
+
+    <!-- Navegación Sticky -->
+    <nav class="glass-nav fixed top-0 w-full z-50">
+        <div class="max-w-6xl mx-auto px-6 h-14 flex items-center justify-between">
+            <a href="#" class="text-sm font-semibold tracking-wide flex items-center gap-2">
+                <i class="ph-fill ph-code text-xl"></i>
+                <span data-i18n="nav_brand">Portafolio.</span>
+            </a>
+            
+            <div class="flex items-center gap-6 text-sm font-medium text-apple-gray">
+                <!-- Toggle Idioma -->
+                <button id="langToggle" class="hover:text-apple-textLight dark:hover:text-apple-textDark transition-colors flex items-center gap-1">
+                    <i class="ph ph-translate text-lg"></i>
+                    <span id="langText">EN</span>
+                </button>
+                
+                <!-- Toggle Tema -->
+                <button id="themeToggle" class="hover:text-apple-textLight dark:hover:text-apple-textDark transition-colors">
+                    <i id="themeIcon" class="ph ph-moon text-lg"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="min-h-screen flex flex-col items-center justify-center px-6 pt-20 text-center relative overflow-hidden">
+        <div class="reveal max-w-4xl mx-auto">
+            <p class="text-apple-gray font-medium tracking-widest uppercase text-xs sm:text-sm mb-4" data-i18n="hero_role">
+                Estudiante de 8.º ciclo de Ingeniería de Sistemas Computacionales
+            </p>
+            <h1 class="text-5xl sm:text-7xl font-bold tracking-tighter mb-6 leading-tight text-gray-900 dark:text-white">
+                <span data-i18n="hero_title_1">Joaquín</span>
+                <br/>
+                <span data-i18n="hero_title_2">G. Delgado</span>
+            </h1>
+
+            <p class="text-lg sm:text-xl text-apple-gray font-light max-w-3xl mx-auto leading-relaxed mb-8" data-i18n="hero_desc">
+                Estudiante de 8.º ciclo de Ingeniería de Sistemas Computacionales con gran pasión por la tecnología. Experiencia práctica en proyectos de datos e infraestructura, con iniciativa para liderar equipos y asegurar entregas eficientes y documentadas.
+            </p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="jdelgado.student2026@gmail.com" class="px-6 py-3 bg-apple-textLight dark:bg-apple-textDark text-apple-light dark:text-apple-dark rounded-full font-medium text-sm hover:scale-105 transition-transform shadow-sm" data-i18n="contact_email">Contáctame</a>
+                <a href="https://github.com/jdelgado-eng" target="_blank" class="px-6 py-3 border border-gray-300 dark:border-gray-700 rounded-full font-medium text-sm hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors flex items-center gap-2 text-gray-900 dark:text-white">
+                    <i class="ph ph-github-logo text-lg"></i> GitHub
+                </a>
+                <a href="https://www.linkedin.com/in/jdelgado-915786412" target="_blank" class="px-6 py-3 border border-gray-300 dark:border-gray-700 rounded-full font-medium text-sm hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors text-gray-900 dark:text-white" data-i18n="contact_linkedin">LinkedIn</a>
+            </div>
+        </div>
+        
+        <!-- Indicador de Scroll -->
+        <div class="absolute bottom-12 reveal" style="transition-delay: 0.5s;">
+            <i class="ph ph-caret-down text-2xl text-apple-gray animate-bounce"></i>
+        </div>
+    </header>
+
+    <!-- Experiencia Section -->
+    <section class="py-32 px-6 bg-white dark:bg-[#000000] transition-colors duration-400">
+        <div class="max-w-4xl mx-auto">
+            <div class="mb-20 reveal text-center md:text-left">
+                <h2 class="text-4xl sm:text-5xl font-bold tracking-tight mb-4 text-gray-900 dark:text-white" data-i18n="exp_title">
+                    Proyectos & Experiencia.
+                </h2>
+                <p class="text-lg text-apple-gray" data-i18n="exp_desc">
+                    Liderazgo y desarrollo técnico en soluciones de datos, seguridad e infraestructura.
+                </p>
+            </div>
+
+            <div class="space-y-16">
+                <!-- Proyecto 1 -->
+                <div class="reveal border-l-2 border-gray-200 dark:border-gray-800 pl-6 md:pl-10 relative">
+                    <div class="absolute w-3 h-3 bg-gray-400 rounded-full -left-[7px] top-2 dark:bg-gray-600"></div>
+                    <span class="text-sm font-semibold text-apple-gray mb-1 block" data-i18n="exp1_date">Junio – Julio 2026</span>
+                    <h3 class="text-2xl font-bold mb-1 text-gray-900 dark:text-white" data-i18n="exp1_title">Sistema de Inteligencia de Precios en Retail</h3>
+                    <h4 class="text-lg text-gray-600 dark:text-gray-400 mb-5" data-i18n="exp1_role">Desarrollador de Soluciones de Datos End-to-End | Proyecto Independiente</h4>
+                    <ul class="space-y-3 text-apple-gray font-light text-base list-none">
+                        <li class="relative pl-4 before:content-['•'] before:absolute before:left-0 before:text-gray-400" data-i18n="exp1_bullet1">Diseñé y desplegué una arquitectura de datos relacional en MySQL con DataGrip para auditar asimetrías de precios.</li>
+                        <li class="relative pl-4 before:content-['•'] before:absolute before:left-0 before:text-gray-400" data-i18n="exp1_bullet2">Extraje más de 6,600 registros de catálogos mediante Web Scraping y desarrollé un pipeline ETL en Power Query.</li>
+                        <li class="relative pl-4 before:content-['•'] before:absolute before:left-0 before:text-gray-400" data-i18n="exp1_bullet3">Construí un dashboard analítico en Power BI para el monitoreo del ICP, agilizando la toma de decisiones.</li>
+                    </ul>
+                </div>
+
+                <!-- Proyecto 2 -->
+                <div class="reveal border-l-2 border-gray-200 dark:border-gray-800 pl-6 md:pl-10 relative">
+                    <div class="absolute w-3 h-3 bg-gray-400 rounded-full -left-[7px] top-2 dark:bg-gray-600"></div>
+                    <span class="text-sm font-semibold text-apple-gray mb-1 block" data-i18n="exp2_date">Noviembre – Diciembre 2025</span>
+                    <h3 class="text-2xl font-bold mb-1 text-gray-900 dark:text-white" data-i18n="exp2_title">Simulación Analítica: Impacto Económico en Precios</h3>
+                    <h4 class="text-lg text-gray-600 dark:text-gray-400 mb-5" data-i18n="exp2_role">Desarrollador de Soluciones de Datos End-to-End | Proyecto Universitario</h4>
+                    <ul class="space-y-3 text-apple-gray font-light text-base list-none">
+                        <li class="relative pl-4 before:content-['•'] before:absolute before:left-0 before:text-gray-400" data-i18n="exp2_bullet1">Modelé una base de datos relacional y desarrollé scripts en Python para simular 1,000 transacciones académicas.</li>
+                        <li class="relative pl-4 before:content-['•'] before:absolute before:left-0 before:text-gray-400" data-i18n="exp2_bullet2">Optimicé la arquitectura mediante vistas analíticas indexadas en DataGrip y técnicas de Query Folding.</li>
+                        <li class="relative pl-4 before:content-['•'] before:absolute before:left-0 before:text-gray-400" data-i18n="exp2_bullet3">Construí un dashboard en Power BI para diagnosticar el impacto económico e identificar tasas de inflación interna.</li>
+                    </ul>
+                </div>
+
+                <!-- Proyecto 3 -->
+                <div class="reveal border-l-2 border-gray-200 dark:border-gray-800 pl-6 md:pl-10 relative">
+                    <div class="absolute w-3 h-3 bg-gray-400 rounded-full -left-[7px] top-2 dark:bg-gray-600"></div>
+                    <span class="text-sm font-semibold text-apple-gray mb-1 block" data-i18n="exp3_date">Abril – Julio 2024</span>
+                    <h3 class="text-2xl font-bold mb-1 text-gray-900 dark:text-white" data-i18n="exp3_title">Infraestructura de Red y Virtualización Empresarial</h3>
+                    <h4 class="text-lg text-gray-600 dark:text-gray-400 mb-5" data-i18n="exp3_role">Encargado de Infraestructura de Redes | Proyecto Universitario</h4>
+                    <ul class="space-y-3 text-apple-gray font-light text-base list-none">
+                        <li class="relative pl-4 before:content-['•'] before:absolute before:left-0 before:text-gray-400" data-i18n="exp3_bullet1">Diseñé la topología lógica y física para una firma de arquitectura en Cisco Packet Tracer.</li>
+                        <li class="relative pl-4 before:content-['•'] before:absolute before:left-0 before:text-gray-400" data-i18n="exp3_bullet2">Implementé un entorno virtualizado con Windows Server (controlador de dominio) y GPOs.</li>
+                        <li class="relative pl-4 before:content-['•'] before:absolute before:left-0 before:text-gray-400" data-i18n="exp3_bullet3">Gestioné la documentación técnica y el manual de configuración del servidor.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tech Stack Section -->
+    <section class="py-32 px-6 bg-gray-50 dark:bg-[#0a0a0c] transition-colors duration-400">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-20 reveal">
+                <h2 class="text-4xl sm:text-5xl font-bold tracking-tight mb-4 text-gray-900 dark:text-white" data-i18n="stack_title">
+                    Habilidades Técnicas.
+                </h2>
+                <p class="text-lg text-apple-gray" data-i18n="stack_desc">
+                    Las herramientas de nivel profesional que utilizo para construir desde la base.
+                </p>
+            </div>
+
+            <!-- Contenedor dinámico de tecnologías -->
+            <div id="tech-container" class="space-y-16">
+                <!-- Renderizado por JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Educación y Certificaciones Section -->
+    <section class="py-32 px-6 bg-white dark:bg-[#000000] transition-colors duration-400 border-b border-gray-200 dark:border-gray-900">
+        <div class="max-w-4xl mx-auto flex flex-col md:flex-row gap-16">
+            <div class="md:w-1/2 reveal">
+                <h2 class="text-3xl font-bold tracking-tight mb-8 text-gray-900 dark:text-white" data-i18n="edu_title">Educación.</h2>
+                <div class="mb-10 p-6 bg-gray-50 dark:bg-[#1c1c1e] border border-transparent dark:border-gray-800/60 rounded-3xl">
+                    <h3 class="text-xl font-semibold mb-1 text-gray-900 dark:text-white" data-i18n="edu_degree">Ingeniería de Sistemas Computacionales</h3>
+                    <p class="text-gray-600 dark:text-gray-400 mb-2">Universidad Privada del Norte</p>
+                    <span class="text-sm text-apple-gray font-medium" data-i18n="edu_date">Julio 2022 – Julio 2027 (8.º ciclo)</span>
+                </div>
+                
+                <h2 class="text-3xl font-bold tracking-tight mb-6 text-gray-900 dark:text-white" data-i18n="lang_title">Idiomas.</h2>
+                <div class="p-6 bg-gray-50 dark:bg-[#1c1c1e] border border-transparent dark:border-gray-800/60 rounded-3xl">
+                    <ul class="space-y-4 text-apple-gray">
+                        <li class="flex items-center gap-3">
+                            <i class="ph-fill ph-check-circle text-xl text-green-500"></i> 
+                            <span class="font-medium text-apple-textLight dark:text-apple-textDark" data-i18n="lang_es">Español (Nativo)</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="ph-fill ph-check-circle text-xl text-green-500"></i> 
+                            <span class="font-medium text-apple-textLight dark:text-apple-textDark" data-i18n="lang_en">Inglés (B1+ Avanzado - Cambridge)</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="md:w-1/2 reveal" style="transition-delay: 0.2s;">
+                <h2 class="text-3xl font-bold tracking-tight mb-8 text-gray-900 dark:text-white" data-i18n="skill_title">Habilidades blandas.</h2>
+                <div class="p-6 bg-gray-50 dark:bg-[#1c1c1e] border border-transparent dark:border-gray-800/60 rounded-3xl">
+                    <ul class="space-y-4 text-apple-gray">
+                        <li class="flex items-center gap-3">
+                            <i class="ph-fill ph-check-circle text-xl text-green-500"></i> 
+                            <span class="font-medium text-apple-textLight dark:text-apple-textDark" data-i18n="soft_sk_1">Experiencia en proyectos en equipo</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="ph-fill ph-check-circle text-xl text-green-500"></i> 
+                            <span class="font-medium text-apple-textLight dark:text-apple-textDark" data-i18n="soft_sk_2">Adaptabilidad a diferentes metodologias y marcos de trabajo</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="md:w-1/2 reveal" style="transition-delay: 0.2s;">
+                <h2 class="text-3xl font-bold tracking-tight mb-8" data-i18n="cert_title">Certificaciones.</h2>
+                <div class="p-6 bg-gray-50 dark:bg-[#1c1c1e] border border-transparent dark:border-gray-800/60 rounded-3xl">
+                    <ul class="space-y-4 text-apple-gray font-light">
+                        <li class="flex items-start gap-3"><i class="ph ph-certificate text-xl mt-0.5 text-gray-400"></i> <span data-i18n="cert_1">Certificado de Excel Intermedio</span></li>
+                        <li class="flex items-start gap-3"><i class="ph ph-certificate text-xl mt-0.5 text-gray-400"></i> <span data-i18n="cert_2">CCNA Introducción a las Redes</span></li>
+                        <li class="flex items-start gap-3"><i class="ph ph-certificate text-xl mt-0.5 text-gray-400"></i> <span data-i18n="cert_3">Certificado de Introducción a IoT</span></li>
+                        <li class="flex items-start gap-3"><i class="ph ph-certificate text-xl mt-0.5 text-gray-400"></i> <span data-i18n="cert_4">Certificado de Programación en C</span></li>
+                        <li class="flex items-start gap-3"><i class="ph ph-certificate text-xl mt-0.5 text-gray-400"></i> <span data-i18n="cert_5">Certificado en Linux Essentials</span></li>
+                        <li class="flex items-start gap-3"><i class="ph ph-certificate text-xl mt-0.5 text-gray-400"></i> <span data-i18n="cert_6">Certificado de Introducción a la Ciencia de Datos</span></li>
+                        <li class="flex items-start gap-3"><i class="ph ph-certificate text-xl mt-0.5 text-gray-400"></i> <span data-i18n="cert_7">Creación de Reportes Convincentes</span></li>
+                        <li class="flex items-start gap-3"><i class="ph ph-certificate text-xl mt-0.5 text-gray-400"></i> <span data-i18n="cert_8">Engaging Stakeholders for Success</span></li>
+                        <li class="flex items-start gap-3"><i class="ph ph-certificate text-xl mt-0.5 text-gray-400"></i> <span data-i18n="cert_9">Introducción a la Ciberseguridad</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 border-t border-gray-200 dark:border-gray-800 text-center text-sm text-apple-gray">
+        <div class="max-w-6xl mx-auto px-6 flex flex-col items-center justify-center gap-4">
+            <div class="flex items-center gap-6 mb-2">
+                <a href="https://github.com/jdelgado-eng" target="_blank" class="hover:text-apple-textLight dark:hover:text-apple-textDark transition-colors text-2xl"><i class="ph ph-github-logo"></i></a>
+                <a href="https://www.linkedin.com/in/jdelgado-915786412" target="_blank" class="hover:text-apple-textLight dark:hover:text-apple-textDark transition-colors text-2xl"><i class="ph ph-linkedin-logo"></i></a>
+                <a href="jdelgado.student2026@gmail.com" class="hover:text-apple-textLight dark:hover:text-apple-textDark transition-colors text-2xl"><i class="ph ph-envelope-simple"></i></a>
+            </div>
+            <i class="ph-fill ph-code text-xl"></i>
+            <p data-i18n="footer_text">Diseñado con creatividad.</p>
+            <p class="text-xs mt-2 font-light">© 2026 Joaquín Gallegos Delgado. +51 924 276 893</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript Principal -->
+    <script>
+        // --- 1. Datos del Tech Stack ---
+        const techCategories = [
+            {
+                id: 'languages',
+                title: { es: 'Lenguajes de Programación, Marcado, Estilos, Consulta', en: 'Programming Languages' },
+                items: [
+                    { name: 'Python', icon: 'devicon-python-plain', level: null },
+                    { name: 'JavaScript', icon: 'devicon-javascript-plain', level: null },
+                    { name: 'C', icon: 'devicon-c-plain', level: null },
+                    { name: 'HTML5', icon: 'devicon-html5-plain', level: null },
+                    { name: 'CSS3', icon: 'devicon-css3-plain', level: null },
+                    { name: 'SQL', icon: 'devicon-sqldeveloper-plain', level: null }
+                ]
+            },
+            {
+                id: 'data',
+                title: { es: 'Gestión y Análisis de Datos', en: 'Data Management & Analysis' },
+                items: [
+                    { name: 'DataGrip', icon: 'devicon-datagrip-plain', level: null },
+                    { name: 'MySQL', icon: 'devicon-mysql-plain', level: null },
+                    { name: 'T-SQL', icon: 'devicon-microsoftsqlserver-plain', level: null },
+                    { name: 'Power BI', icon: 'ph ph-chart-bar', level: null },
+                    { name: 'Excel', icon: 'ph ph-table', level: null }
+                ]
+            },
+            {
+                id: 'tools',
+                title: { es: 'Arquitectura, Entornos y Herramientas', en: 'Architecture, Environments & Tools' },
+                items: [
+                    { name: 'GitHub', icon: 'devicon-github-original', level: null },
+                    { name: 'UML & RUP', icon: 'ph ph-tree-structure', level: null },
+                    { name: 'Scrum', icon: 'ph ph-arrows-clockwise', level: null },
+                    { name: 'Bizagi', icon: 'ph ph-briefcase', level: null },
+                    { name: 'Packet Tracer', 
+                    // Debido a un inconveniente en lugar de una clase de fuente de iconos, se inyecta directamente el SVG oficial estilizado:
+                    icon: 'img-tag',
+                    src: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIAAAAyCAYAAAAeP4ixAAAACXBIWXMAAAsTAAALEwEAmpwYAAAFMElEQVR4nO1Za6hUVRQ+t/fTCorsDWVGWVEZ9iNo6MfEmbO/b8+91TG4ZBLJRBlEgVQkjflHexiRaAQVUfSypOiFYVgE/elFaalZamhWVmTau/QW687asjvMmTnnzuPOlT7YMGfOPnuv76zXXusEwf/YQ0FyHsmPADwN4HaSl5ZKpYmFQmGfYCyB5Jck/0kOAH8C+FgJzhaC1trTepYg6xP5heRQI4IknxGCAC7rCYIekQrJr/T3dpI3kJxkrY1JzgGwBMCnAHalEPyL5HoALwOYb4y5yhgzOQzD/btKJIqikwAcSfJ5T8AXwjA8yp8fx/Eh1trzSU4HcBeAVwBsyKjBWYVC4YCOE3H/AZgGYJsKstVaa5utUywWD85IcGrXiAjK5fIJJN/w3uwjYRiOy7u+MWaA5N/eOtOCbhJR9FlrbwTwmwqx0Vp7Uda1AQyKaSmJ3ztGpFqt7gVgk2zQ399/Stq8KIpOB/CeCiLOfk8zJwZwkzMrNbUn2kZEBCdZBPAwyfdJ/urZrqh/tUQnklcCOMh/tlKp7EvyTs9MVkVRdE6dbfpEcJ0zJITkT5KPt0wkjuO9AcwkuTnheENeON1tx14IXpD0C2PMFABrXUQieZusL/cklwB4zItWg+65lonIWwPwoedsawHcaq29QEKp8xExLUls3rxhggC+lqzurynaArDQM513SJ5N8lW9/hnAJf4zLRGRxQDsUOHWk0QzZ/eInEfyTU9zs+o8W6yj5e8kDNeZOzIiIrRmW1n80TiOD0yZV5eIMeYIGYnkNjf5vM55Uu9vMMacmrJPfiIkJ3gJbb44YN5DY8oQzfSnmbC19tAG++QjopHpA33o2Qyk04j8qMNpY6MLAtbaYzMJ0woRiRROzY3eUDPT8u7vvpYDoV4v6iiRak0bn+lm0zNukJmIMeZkCdMaWk/sGBFjzBRnBi62j5RI0tmjKBovRAAs1z1u7hgRAHN18v05Nsjj7H4EW5FlfWPMmQAWS27R5wazCPWWbhS2gUjS2X/QXCTF0y4xrzStV2rHmamePC7iLZeap6lQAD5vdgBsxUe8fbY4c/P/j6JoPMlb3EFUX8AOAA+Vy+WzssoUOPVJkdNJIi68W2vPlWtjzGTxAS8BDx+FhFS5XD48MwGPyPBxJEvYzevs+vtodXh3dlskdTy9ul1yF4BCbuETQg2HXulL5SXS4vhGThBSVQbtgESSTjl7ynFlhTHm8ra3grzwu7AdPmKMOa4BkbeDTsHUnE6IbGo1IZJ8LlFsrSJ5HcllI0mIedFHcp1udHUeIpq4ZgLYmea8EtblvuSQMAyPDzoJAFc4rWQJw56P/OER2AKgOjAwcExi7ms658GgC+gj+a4KtKRRLSIA8IV/7BDnlcxcZ971Omeb+E7QDZRKpYlexJnXiIxqcIG19oxGTTZnctK0DroJ1urpYWcF8FRaqdsErkG3M63U7QoAlAD8pJpZJ2bTzNQc5Gzk5SUZc4LRRFTrEn7i+cFKAHdIqE424dQkr9Ge73+azwAeCEYbca1BN8OdWhNjO4Bv/bCrQ7qQdwOgi2gArg16AXEc76e9rsUk1+iXKV/4zQCWSg7yO4zy0cblFWvtxUEvIgzDcVJH1Au5Plw/VwusCcFYRbXWuX9RNbdmRHVGr0B6xfoZTci8PuofQFuBfmvcqmTuC8YySF7Yc5FspJAGYM9HsqwAcO8eE8lIvqT+sjqO48OCsQrp2ABYqWSWZa1MexKm1tz+Xs1s9mjL0xLk+7t+O8x11P8X0cjA2wIpYVEAAAAASUVORK5CYII=" alt="cisco-packet-tracer' 
+                    },
+                    { name: 'VirtualBox', icon: 'ph ph-desktop', level: null },
+                    { name: 'Visual Studio', icon: 'devicon-visualstudio-plain', level: null },
+                    { name: 'Notion', icon: 'devicon-notion-plain', level: null }
+                ]
+            }
+        ];
+
+        // --- 2. Sistema de Idiomas (Diccionario) ---
+        const translations = {
+            es: {
+                nav_brand: "Portafolio.",
+                hero_role: "Estudiante de 8.º ciclo de Ingeniería de Sistemas Computacionales",
+                hero_title_1: "Joaquín",
+                hero_title_2: "G. Delgado",
+                hero_desc: "Estudiante de Ingeniería de Sistemas con sólida formación y gran pasión por la tecnología. Experiencia práctica creando soluciones End-to-End con datos y redes, aplicando métodos estratégicos y liderazgo para garantizar entregas analíticas, seguras y eficientes.",
+                contact_email: "Contáctame",
+                contact_linkedin: "LinkedIn",
+                exp_title: "Proyectos & Experiencia.",
+                exp_desc: "Desarrollo técnico y analítico en soluciones de datos, seguridad e infraestructura.",
+                exp1_date: "Junio – Julio 2026",
+                exp1_role: "Desarrollador de Soluciones de Datos End-to-End",
+                exp1_title: "Sistema de Inteligencia de Precios en Retail | Proyecto Independiente",
+                exp1_bullet1: "Diseñé y desplegué una arquitectura de datos relacional en MySQL con DataGrip para auditar asimetrías de precios y brechas de surtido.",
+                exp1_bullet2: "Extraje más de 6,600 registros de catálogos mediante Web Scraping e implementé un pipeline ETL robusto en Power Query.",
+                exp1_bullet3: "Construí un dashboard analítico interactivo en Power BI para el monitoreo del Índice de Competitividad (ICP) agilizando la toma de decisiones.",
+                exp2_date: "Noviembre – Diciembre 2025",
+                exp2_role: "Desarrollador de Soluciones de Datos End-to-End",
+                exp2_title: "Simulación Analítica: Impacto Económico en Precios | Proyecto Universitario",
+                exp2_bullet1: "Modelé una base de datos relacional y desarrollé scripts en Python para simular y procesar 1,000 transacciones académicas.",
+                exp2_bullet2: "Optimicé la arquitectura mediante vistas analíticas indexadas en DataGrip reduciendo cargas mediante técnicas de Query Folding.",
+                exp2_bullet3: "Construí un dashboard en Power BI para diagnosticar el impacto económico e identificar tasas de inflación interna por producto.",
+                exp3_date: "Abril – Julio 2024",
+                exp3_role: "Encargado de Infraestructura de Redes",
+                exp3_title: "Infraestructura de Red y Virtualización Empresarial | Proyecto Universitario",
+                exp3_bullet1: "Diseñé la topología lógica y física para una firma de arquitectura utilizando Cisco Packet Tracer.",
+                exp3_bullet2: "Implementé un entorno virtualizado configurando Windows Server como controlador de dominio con directivas GPO.",
+                exp3_bullet3: "Gestioné en su totalidad la documentación técnica y el manual de configuración asegurando las entregas a tiempo.",
+                stack_title: "Habilidades Técnicas.",
+                stack_desc: "Herramientas de nivel profesional que utilizo para construir desde la base.",
+                edu_title: "Educación.",
+                edu_degree: "Ingeniería de Sistemas Computacionales",
+                edu_date: "Julio 2022 – Julio 2027 (8.º ciclo)",
+                lang_title: "Idiomas.",
+                lang_es: "Español (Nativo)",
+                lang_en: "Inglés (B1+ Intermedio Avanzado - Cambridge)",
+                skill_title: "Habilidades blandas",
+                soft_sk_1: "Experiencia en proyectos en equipo",
+                soft_sk_2: "Adaptabilidad a diferentes metodologias y marcos de trabajo",
+                cert_title: "Certificaciones.",
+                cert_1: "Certificado de Excel Intermedio",
+                cert_2: "CCNA Introducción a las Redes",
+                cert_3: "Certificado de Introducción a IoT",
+                cert_4: "Certificado de Programación en C",
+                cert_5: "Certificado en Linux Essentials",
+                cert_6: "Certificado de Introducción a la Ciencia de Datos",
+                cert_7: "Certificado de Creación de Reportes Convincentes",
+                cert_8: "Engaging Stakeholders for Success",
+                cert_9: "Introducción a la Ciberseguridad",
+                footer_text: "Inspirado en el minimalismo. Diseñado con creatividad"
+            },
+            en: {
+                nav_brand: "Portfolio.",
+                hero_role: "8th-cycle Computer Systems Engineering Student",
+                hero_title_1: "Joaquín",
+                hero_title_2: "G. Delgado",
+                hero_desc: "Computer Systems Engineering student with solid background and passion for technology. Hands-on experience building End-to-End data and network solutions, applying strategic methods and leadership to ensure secure, efficient, and analytical deliveries.",
+                contact_email: "Contact me",
+                contact_linkedin: "LinkedIn",
+                exp_title: "Projects & Experience.",
+                exp_desc: "Technical and analytical development in data solutions, security, and infrastructure.",
+                exp1_date: "June – July 2026",
+                exp1_role: "End-to-End Data Solutions Developer",
+                exp1_title: "Retail Price Intelligence System | Independent Project",
+                exp1_bullet1: "Designed and deployed a relational data architecture in MySQL with DataGrip to audit price asymmetries.",
+                exp1_bullet2: "Extracted over 6,600 catalog records via Web Scraping and implemented a robust ETL pipeline in Power Query.",
+                exp1_bullet3: "Built an interactive analytical dashboard in Power BI for Competitiveness Index (ICP) monitoring, streamlining decision-making.",
+                exp2_date: "November – December 2025",
+                exp2_role: "End-to-End Data Solutions Developer",
+                exp2_title: "Analytical Simulation: Economic Impact on Prices | University Project",
+                exp2_bullet1: "Modeled a relational database and developed Python scripts to simulate and process 1,000 academic transactions.",
+                exp2_bullet2: "Optimized architecture using indexed analytical views in DataGrip, reducing loads via Query Folding techniques.",
+                exp2_bullet3: "Built a Power BI dashboard to diagnose economic impact and identify internal inflation rates by product.",
+                exp3_date: "April – July 2024",
+                exp3_role: "Network Infrastructure Manager",
+                exp3_title: "Network Infrastructure & Enterprise Virtualization | University Project",
+                exp3_bullet1: "Designed the logical and physical topology for an architecture firm using Cisco Packet Tracer.",
+                exp3_bullet2: "Implemented a virtualized environment configuring Windows Server as a domain controller with GPO policies.",
+                exp3_bullet3: "Fully managed technical documentation and configuration manuals ensuring on-time deliveries.",
+                stack_title: "Technical Skills.",
+                stack_desc: "Professional-grade tools I use to build from the ground up.",
+                edu_title: "Education.",
+                edu_degree: "Computer Systems Engineering",
+                edu_date: "July 2022 – July 2027 (8th cycle)",
+                lang_title: "Languages.",
+                lang_es: "Spanish (Native)",
+                lang_en: "English (B1+ Upper Intermediate - Cambridge)",
+                skill_title: "Soft Skills",
+                soft_sk_1: "Experience in team projects",
+                soft_sk_2: "Adaptability to different methodologies and frameworks",
+                cert_title: "Certifications.",
+                cert_1: "Intermediate Excel Certificate",
+                cert_2: "CCNA Introduction to Networks",
+                cert_3: "Introduction to IoT Certificate",
+                cert_4: "C Programming Certificate",
+                cert_5: "Linux Essentials Certificate",
+                cert_6: "Introduction to Data Science Certificate",
+                cert_7: "Creating Compelling Reports Certificate",
+                cert_8: "Engaging Stakeholders for Success",
+                cert_9: "Introduction to Cybersecurity",
+                footer_text: "Inspired by minimalism. Designed with creativity."
+            }
+        };
+
+        let currentLang = 'es';
+
+        // --- 3. Funciones de Renderizado ---
+        function renderTechStack() {
+            const container = document.getElementById('tech-container');
+            container.innerHTML = '';
+
+            techCategories.forEach((category, index) => {
+                const groupDiv = document.createElement('div');
+                groupDiv.className = 'reveal';
+                groupDiv.style.transitionDelay = `${index * 0.1}s`;
+
+                // Título de categoría
+                const catTitle = document.createElement('h3');
+                catTitle.className = 'text-xl font-semibold mb-6 text-apple-gray';
+                catTitle.innerText = category.title[currentLang];
+                groupDiv.appendChild(catTitle);
+
+                // Grid de tarjetas
+                const grid = document.createElement('div');
+                grid.className = 'grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-4 sm:gap-6';
+
+                category.items.forEach(tech => {
+                    const card = document.createElement('div');
+                    card.className = 'bg-apple-cardLight dark:bg-apple-cardDark rounded-3xl p-6 flex flex-col items-center justify-center text-center gap-4 cursor-default shadow-sm dark:shadow-none border border-transparent dark:border-gray-800 transition-transform duration-300 hover:-translate-y-1';
+                    
+                    // Icono
+                    // Localiza el iconDiv de las tarjetas y reemplázalo por este bloque:
+                    const iconDiv = document.createElement('div');
+                    iconDiv.className = 'text-4xl mb-1 flex items-center justify-center h-10 w-10 text-apple-textLight dark:text-apple-textDark';
+                    
+                    if (tech.icon === 'img-tag') {
+                        // Al añadir 'dark:invert' el logo se volverá blanco automáticamente en modo oscuro
+                        iconDiv.innerHTML = `<img src="${tech.src}" class="w-10 h-10 object-contain dark:invert" alt="${tech.name}">`;
+                    } else {
+                        // Mantiene tus iconos normales de Devicon y Phosphor
+                        iconDiv.innerHTML = `<i class="${tech.icon}"></i>`;
+                    }
+
+
+                    
+                    // Texto
+                    const textDiv = document.createElement('div');
+                    const nameSpan = document.createElement('span');
+                    nameSpan.className = 'block font-medium text-sm sm:text-base tracking-tight text-apple-textLight dark:text-apple-textDark';
+                    nameSpan.innerText = tech.name;
+                    textDiv.appendChild(nameSpan);
+
+                    // Nivel (si tiene)
+                    if (tech.level) {
+                        const levelSpan = document.createElement('span');
+                        levelSpan.className = 'block text-xs text-apple-gray mt-1 font-light';
+                        levelSpan.innerText = tech.level[currentLang];
+                        textDiv.appendChild(levelSpan);
+                    }
+
+                    card.appendChild(iconDiv);
+                    card.appendChild(textDiv);
+                    grid.appendChild(card);
+                });
+
+                groupDiv.appendChild(grid);
+                container.appendChild(groupDiv);
+            });
+
+            // Re-evaluar observador para nuevos elementos 'reveal'
+            observeElements();
+        }
+
+        function updateTexts() {
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[currentLang][key]) {
+                    el.innerHTML = translations[currentLang][key];
+                }
+            });
+            document.getElementById('langText').innerText = currentLang === 'es' ? 'EN' : 'ES';
+            renderTechStack();
+        }
+
+        // --- 4. Interactividad (Event Listeners) ---
+        
+        // Cambio de Idioma
+        document.getElementById('langToggle').addEventListener('click', () => {
+            currentLang = currentLang === 'es' ? 'en' : 'es';
+            updateTexts();
+        });
+
+        // Cambio de Tema Oscuro/Claro
+        const themeToggleBtn = document.getElementById('themeToggle');
+        const themeIcon = document.getElementById('themeIcon');
+        
+        // Verificar preferencia del sistema o localStorage
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+            themeIcon.classList.replace('ph-moon', 'ph-sun');
+        } else {
+            document.documentElement.classList.remove('dark');
+        }
+
+        themeToggleBtn.addEventListener('click', () => {
+            document.documentElement.classList.toggle('dark');
+            if (document.documentElement.classList.contains('dark')) {
+                localStorage.theme = 'dark';
+                themeIcon.classList.replace('ph-moon', 'ph-sun');
+            } else {
+                localStorage.theme = 'light';
+                themeIcon.classList.replace('ph-sun', 'ph-moon');
+            }
+        });
+
+        // Animaciones Scroll (Intersection Observer)
+        function observeElements() {
+            const reveals = document.querySelectorAll('.reveal');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, {
+                threshold: 0.1, // Se activa cuando el 10% del elemento es visible
+                rootMargin: "0px 0px -50px 0px"
+            });
+
+            reveals.forEach(el => observer.observe(el));
+        }
+
+        // --- 5. Inicialización ---
+        window.addEventListener('DOMContentLoaded', () => {
+            updateTexts();
+            // Retraso ligero para permitir que la estructura cargue antes de animar
+            setTimeout(() => {
+                observeElements();
+                // Forzar animación del hero al cargar
+                document.querySelectorAll('.reveal').forEach((el, index) => {
+                    if(index === 0 || index === 1) el.classList.add('active'); 
+                });
+            }, 100);
+        });
+    </script>
+</body>
+</html>

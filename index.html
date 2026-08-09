@@ -22,10 +22,10 @@
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+                        sans: ['Inter', '-custom-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
                     },
                     colors: {
-                        apple: {
+                        custom: {
                             light: '#fbfbfd',
                             dark: '#000000',
                             cardLight: '#ffffff',
@@ -41,18 +41,18 @@
     </script>
 
     <style>
-        /* CSS Personalizado para estética Apple */
+        /* CSS Personalizado para estética custom */
         body {
-            background-color: theme('colors.apple.light');
-            color: theme('colors.apple.textLight');
+            background-color: theme('colors.custom.light');
+            color: theme('colors.custom.textLight');
             transition: background-color 0.4s ease, color 0.4s ease;
             -webkit-font-smoothing: antialiased;
             -moz-osx-font-smoothing: grayscale;
         }
 
         .dark body {
-            background-color: theme('colors.apple.dark');
-            color: theme('colors.apple.textDark');
+            background-color: theme('colors.custom.dark');
+            color: theme('colors.custom.textDark');
         }
 
         /* Barra de navegación "Sticky" con blur */
@@ -83,7 +83,7 @@
 
         /* Tarjetas de tecnología */
         .tech-card {
-            background-color: theme('colors.apple.cardLight');
+            background-color: theme('colors.custom.cardLight');
             transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.4s ease;
             box-shadow: 0 4px 6px rgba(0,0,0,0.02), 0 1px 3px rgba(0,0,0,0.02);
         }
@@ -94,7 +94,7 @@
         }
 
         .dark .tech-card {
-            background-color: theme('colors.apple.cardDark');
+            background-color: theme('colors.custom.cardDark');
             box-shadow: none;
         }
 
@@ -104,11 +104,11 @@
 
         /* Iconos monocromáticos forzados para estilo minimalista */
         .tech-icon i {
-            color: theme('colors.apple.textLight') !important;
+            color: theme('colors.custom.textLight') !important;
             transition: color 0.4s ease;
         }
         .dark .tech-icon i {
-            color: theme('colors.apple.textDark') !important;
+            color: theme('colors.custom.textDark') !important;
         }
         
         /* Ocultar barra de desplazamiento para limpieza extrema */
@@ -128,15 +128,15 @@
                 <span data-i18n="nav_brand">Portafolio.</span>
             </a>
             
-            <div class="flex items-center gap-6 text-sm font-medium text-apple-gray">
+            <div class="flex items-center gap-6 text-sm font-medium text-custom-gray">
                 <!-- Toggle Idioma -->
-                <button id="langToggle" class="hover:text-apple-textLight dark:hover:text-apple-textDark transition-colors flex items-center gap-1">
+                <button id="langToggle" class="hover:text-custom-textLight dark:hover:text-custom-textDark transition-colors flex items-center gap-1">
                     <i class="ph ph-translate text-lg"></i>
                     <span id="langText">EN</span>
                 </button>
                 
                 <!-- Toggle Tema -->
-                <button id="themeToggle" class="hover:text-apple-textLight dark:hover:text-apple-textDark transition-colors">
+                <button id="themeToggle" class="hover:text-custom-textLight dark:hover:text-custom-textDark transition-colors">
                     <i id="themeIcon" class="ph ph-moon text-lg"></i>
                 </button>
             </div>
@@ -146,7 +146,7 @@
     <!-- Hero Section -->
     <header class="min-h-screen flex flex-col items-center justify-center px-6 pt-20 text-center relative overflow-hidden">
         <div class="reveal max-w-4xl mx-auto">
-            <p class="text-apple-gray font-medium tracking-widest uppercase text-xs sm:text-sm mb-4" data-i18n="hero_role">
+            <p class="text-custom-gray font-medium tracking-widest uppercase text-xs sm:text-sm mb-4" data-i18n="hero_role">
                 Estudiante de 8.º ciclo de Ingeniería de Sistemas Computacionales
             </p>
             <h1 class="text-5xl sm:text-7xl font-bold tracking-tighter mb-6 leading-tight text-gray-900 dark:text-white">
@@ -155,11 +155,11 @@
                 <span data-i18n="hero_title_2">G. Delgado</span>
             </h1>
 
-            <p class="text-lg sm:text-xl text-apple-gray font-light max-w-3xl mx-auto leading-relaxed mb-8" data-i18n="hero_desc">
+            <p class="text-lg sm:text-xl text-custom-gray font-light max-w-3xl mx-auto leading-relaxed mb-8" data-i18n="hero_desc">
                 Estudiante de 8.º ciclo de Ingeniería de Sistemas Computacionales con gran pasión por la tecnología. Experiencia práctica en proyectos de datos e infraestructura, con iniciativa para liderar equipos y asegurar entregas eficientes y documentadas.
             </p>
             <div class="flex flex-wrap justify-center gap-4">
-                <a href="jdelgado.student2026@gmail.com" class="px-6 py-3 bg-apple-textLight dark:bg-apple-textDark text-apple-light dark:text-apple-dark rounded-full font-medium text-sm hover:scale-105 transition-transform shadow-sm" data-i18n="contact_email">Contáctame</a>
+                <a href="mailto:jdelgado.student2026@gmail.com" class="px-6 py-3 bg-custom-textLight dark:bg-custom-textDark text-custom-light dark:text-custom-dark rounded-full font-medium text-sm hover:scale-105 transition-transform shadow-sm" data-i18n="contact_email">Contáctame</a>
                 <a href="https://github.com/jdelgado-eng" target="_blank" class="px-6 py-3 border border-gray-300 dark:border-gray-700 rounded-full font-medium text-sm hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors flex items-center gap-2 text-gray-900 dark:text-white">
                     <i class="ph ph-github-logo text-lg"></i> GitHub
                 </a>
@@ -169,7 +169,7 @@
         
         <!-- Indicador de Scroll -->
         <div class="absolute bottom-12 reveal" style="transition-delay: 0.5s;">
-            <i class="ph ph-caret-down text-2xl text-apple-gray animate-bounce"></i>
+            <i class="ph ph-caret-down text-2xl text-custom-gray animate-bounce"></i>
         </div>
     </header>
 
@@ -180,7 +180,7 @@
                 <h2 class="text-4xl sm:text-5xl font-bold tracking-tight mb-4 text-gray-900 dark:text-white" data-i18n="exp_title">
                     Proyectos & Experiencia.
                 </h2>
-                <p class="text-lg text-apple-gray" data-i18n="exp_desc">
+                <p class="text-lg text-custom-gray" data-i18n="exp_desc">
                     Liderazgo y desarrollo técnico en soluciones de datos, seguridad e infraestructura.
                 </p>
             </div>
@@ -189,10 +189,10 @@
                 <!-- Proyecto 1 -->
                 <div class="reveal border-l-2 border-gray-200 dark:border-gray-800 pl-6 md:pl-10 relative">
                     <div class="absolute w-3 h-3 bg-gray-400 rounded-full -left-[7px] top-2 dark:bg-gray-600"></div>
-                    <span class="text-sm font-semibold text-apple-gray mb-1 block" data-i18n="exp1_date">Junio – Julio 2026</span>
+                    <span class="text-sm font-semibold text-custom-gray mb-1 block" data-i18n="exp1_date">Junio – Julio 2026</span>
                     <h3 class="text-2xl font-bold mb-1 text-gray-900 dark:text-white" data-i18n="exp1_title">Sistema de Inteligencia de Precios en Retail</h3>
                     <h4 class="text-lg text-gray-600 dark:text-gray-400 mb-5" data-i18n="exp1_role">Desarrollador de Soluciones de Datos End-to-End | Proyecto Independiente</h4>
-                    <ul class="space-y-3 text-apple-gray font-light text-base list-none">
+                    <ul class="space-y-3 text-custom-gray font-light text-base list-none">
                         <li class="relative pl-4 before:content-['•'] before:absolute before:left-0 before:text-gray-400" data-i18n="exp1_bullet1">Diseñé y desplegué una arquitectura de datos relacional en MySQL con DataGrip para auditar asimetrías de precios.</li>
                         <li class="relative pl-4 before:content-['•'] before:absolute before:left-0 before:text-gray-400" data-i18n="exp1_bullet2">Extraje más de 6,600 registros de catálogos mediante Web Scraping y desarrollé un pipeline ETL en Power Query.</li>
                         <li class="relative pl-4 before:content-['•'] before:absolute before:left-0 before:text-gray-400" data-i18n="exp1_bullet3">Construí un dashboard analítico en Power BI para el monitoreo del ICP, agilizando la toma de decisiones.</li>
@@ -202,10 +202,10 @@
                 <!-- Proyecto 2 -->
                 <div class="reveal border-l-2 border-gray-200 dark:border-gray-800 pl-6 md:pl-10 relative">
                     <div class="absolute w-3 h-3 bg-gray-400 rounded-full -left-[7px] top-2 dark:bg-gray-600"></div>
-                    <span class="text-sm font-semibold text-apple-gray mb-1 block" data-i18n="exp2_date">Noviembre – Diciembre 2025</span>
+                    <span class="text-sm font-semibold text-custom-gray mb-1 block" data-i18n="exp2_date">Noviembre – Diciembre 2025</span>
                     <h3 class="text-2xl font-bold mb-1 text-gray-900 dark:text-white" data-i18n="exp2_title">Simulación Analítica: Impacto Económico en Precios</h3>
                     <h4 class="text-lg text-gray-600 dark:text-gray-400 mb-5" data-i18n="exp2_role">Desarrollador de Soluciones de Datos End-to-End | Proyecto Universitario</h4>
-                    <ul class="space-y-3 text-apple-gray font-light text-base list-none">
+                    <ul class="space-y-3 text-custom-gray font-light text-base list-none">
                         <li class="relative pl-4 before:content-['•'] before:absolute before:left-0 before:text-gray-400" data-i18n="exp2_bullet1">Modelé una base de datos relacional y desarrollé scripts en Python para simular 1,000 transacciones académicas.</li>
                         <li class="relative pl-4 before:content-['•'] before:absolute before:left-0 before:text-gray-400" data-i18n="exp2_bullet2">Optimicé la arquitectura mediante vistas analíticas indexadas en DataGrip y técnicas de Query Folding.</li>
                         <li class="relative pl-4 before:content-['•'] before:absolute before:left-0 before:text-gray-400" data-i18n="exp2_bullet3">Construí un dashboard en Power BI para diagnosticar el impacto económico e identificar tasas de inflación interna.</li>
@@ -215,10 +215,10 @@
                 <!-- Proyecto 3 -->
                 <div class="reveal border-l-2 border-gray-200 dark:border-gray-800 pl-6 md:pl-10 relative">
                     <div class="absolute w-3 h-3 bg-gray-400 rounded-full -left-[7px] top-2 dark:bg-gray-600"></div>
-                    <span class="text-sm font-semibold text-apple-gray mb-1 block" data-i18n="exp3_date">Abril – Julio 2024</span>
+                    <span class="text-sm font-semibold text-custom-gray mb-1 block" data-i18n="exp3_date">Abril – Julio 2024</span>
                     <h3 class="text-2xl font-bold mb-1 text-gray-900 dark:text-white" data-i18n="exp3_title">Infraestructura de Red y Virtualización Empresarial</h3>
                     <h4 class="text-lg text-gray-600 dark:text-gray-400 mb-5" data-i18n="exp3_role">Encargado de Infraestructura de Redes | Proyecto Universitario</h4>
-                    <ul class="space-y-3 text-apple-gray font-light text-base list-none">
+                    <ul class="space-y-3 text-custom-gray font-light text-base list-none">
                         <li class="relative pl-4 before:content-['•'] before:absolute before:left-0 before:text-gray-400" data-i18n="exp3_bullet1">Diseñé la topología lógica y física para una firma de arquitectura en Cisco Packet Tracer.</li>
                         <li class="relative pl-4 before:content-['•'] before:absolute before:left-0 before:text-gray-400" data-i18n="exp3_bullet2">Implementé un entorno virtualizado con Windows Server (controlador de dominio) y GPOs.</li>
                         <li class="relative pl-4 before:content-['•'] before:absolute before:left-0 before:text-gray-400" data-i18n="exp3_bullet3">Gestioné la documentación técnica y el manual de configuración del servidor.</li>
@@ -235,7 +235,7 @@
                 <h2 class="text-4xl sm:text-5xl font-bold tracking-tight mb-4 text-gray-900 dark:text-white" data-i18n="stack_title">
                     Habilidades Técnicas.
                 </h2>
-                <p class="text-lg text-apple-gray" data-i18n="stack_desc">
+                <p class="text-lg text-custom-gray" data-i18n="stack_desc">
                     Las herramientas de nivel profesional que utilizo para construir desde la base.
                 </p>
             </div>
@@ -255,19 +255,19 @@
                 <div class="mb-10 p-6 bg-gray-50 dark:bg-[#1c1c1e] border border-transparent dark:border-gray-800/60 rounded-3xl">
                     <h3 class="text-xl font-semibold mb-1 text-gray-900 dark:text-white" data-i18n="edu_degree">Ingeniería de Sistemas Computacionales</h3>
                     <p class="text-gray-600 dark:text-gray-400 mb-2">Universidad Privada del Norte</p>
-                    <span class="text-sm text-apple-gray font-medium" data-i18n="edu_date">Julio 2022 – Julio 2027 (8.º ciclo)</span>
+                    <span class="text-sm text-custom-gray font-medium" data-i18n="edu_date">Julio 2022 – Julio 2027 (8.º ciclo)</span>
                 </div>
                 
                 <h2 class="text-3xl font-bold tracking-tight mb-6 text-gray-900 dark:text-white" data-i18n="lang_title">Idiomas.</h2>
                 <div class="p-6 bg-gray-50 dark:bg-[#1c1c1e] border border-transparent dark:border-gray-800/60 rounded-3xl">
-                    <ul class="space-y-4 text-apple-gray">
+                    <ul class="space-y-4 text-custom-gray">
                         <li class="flex items-center gap-3">
                             <i class="ph-fill ph-check-circle text-xl text-green-500"></i> 
-                            <span class="font-medium text-apple-textLight dark:text-apple-textDark" data-i18n="lang_es">Español (Nativo)</span>
+                            <span class="font-medium text-custom-textLight dark:text-custom-textDark" data-i18n="lang_es">Español (Nativo)</span>
                         </li>
                         <li class="flex items-center gap-3">
                             <i class="ph-fill ph-check-circle text-xl text-green-500"></i> 
-                            <span class="font-medium text-apple-textLight dark:text-apple-textDark" data-i18n="lang_en">Inglés (B1+ Avanzado - Cambridge)</span>
+                            <span class="font-medium text-custom-textLight dark:text-custom-textDark" data-i18n="lang_en">Inglés (B1+ Avanzado - Cambridge)</span>
                         </li>
                     </ul>
                 </div>
@@ -276,14 +276,14 @@
             <div class="md:w-1/2 reveal" style="transition-delay: 0.2s;">
                 <h2 class="text-3xl font-bold tracking-tight mb-8 text-gray-900 dark:text-white" data-i18n="skill_title">Habilidades blandas.</h2>
                 <div class="p-6 bg-gray-50 dark:bg-[#1c1c1e] border border-transparent dark:border-gray-800/60 rounded-3xl">
-                    <ul class="space-y-4 text-apple-gray">
+                    <ul class="space-y-4 text-custom-gray">
                         <li class="flex items-center gap-3">
                             <i class="ph-fill ph-check-circle text-xl text-green-500"></i> 
-                            <span class="font-medium text-apple-textLight dark:text-apple-textDark" data-i18n="soft_sk_1">Experiencia en proyectos en equipo</span>
+                            <span class="font-medium text-custom-textLight dark:text-custom-textDark" data-i18n="soft_sk_1">Experiencia en proyectos en equipo</span>
                         </li>
                         <li class="flex items-center gap-3">
                             <i class="ph-fill ph-check-circle text-xl text-green-500"></i> 
-                            <span class="font-medium text-apple-textLight dark:text-apple-textDark" data-i18n="soft_sk_2">Adaptabilidad a diferentes metodologias y marcos de trabajo</span>
+                            <span class="font-medium text-custom-textLight dark:text-custom-textDark" data-i18n="soft_sk_2">Adaptabilidad a diferentes metodologias y marcos de trabajo</span>
                         </li>
                     </ul>
                 </div>
@@ -292,7 +292,7 @@
             <div class="md:w-1/2 reveal" style="transition-delay: 0.2s;">
                 <h2 class="text-3xl font-bold tracking-tight mb-8" data-i18n="cert_title">Certificaciones.</h2>
                 <div class="p-6 bg-gray-50 dark:bg-[#1c1c1e] border border-transparent dark:border-gray-800/60 rounded-3xl">
-                    <ul class="space-y-4 text-apple-gray font-light">
+                    <ul class="space-y-4 text-custom-gray font-light">
                         <li class="flex items-start gap-3"><i class="ph ph-certificate text-xl mt-0.5 text-gray-400"></i> <span data-i18n="cert_1">Certificado de Excel Intermedio</span></li>
                         <li class="flex items-start gap-3"><i class="ph ph-certificate text-xl mt-0.5 text-gray-400"></i> <span data-i18n="cert_2">CCNA Introducción a las Redes</span></li>
                         <li class="flex items-start gap-3"><i class="ph ph-certificate text-xl mt-0.5 text-gray-400"></i> <span data-i18n="cert_3">Certificado de Introducción a IoT</span></li>
@@ -309,15 +309,15 @@
     </section>
 
     <!-- Footer -->
-    <footer class="py-12 border-t border-gray-200 dark:border-gray-800 text-center text-sm text-apple-gray">
+    <footer class="py-12 border-t border-gray-200 dark:border-gray-800 text-center text-sm text-custom-gray">
         <div class="max-w-6xl mx-auto px-6 flex flex-col items-center justify-center gap-4">
             <div class="flex items-center gap-6 mb-2">
-                <a href="https://github.com/jdelgado-eng" target="_blank" class="hover:text-apple-textLight dark:hover:text-apple-textDark transition-colors text-2xl"><i class="ph ph-github-logo"></i></a>
-                <a href="https://www.linkedin.com/in/jdelgado-915786412" target="_blank" class="hover:text-apple-textLight dark:hover:text-apple-textDark transition-colors text-2xl"><i class="ph ph-linkedin-logo"></i></a>
-                <a href="jdelgado.student2026@gmail.com" class="hover:text-apple-textLight dark:hover:text-apple-textDark transition-colors text-2xl"><i class="ph ph-envelope-simple"></i></a>
+                <a href="https://github.com/jdelgado-eng" target="_blank" class="hover:text-custom-textLight dark:hover:text-custom-textDark transition-colors text-2xl"><i class="ph ph-github-logo"></i></a>
+                <a href="https://www.linkedin.com/in/jdelgado-915786412" target="_blank" class="hover:text-custom-textLight dark:hover:text-custom-textDark transition-colors text-2xl"><i class="ph ph-linkedin-logo"></i></a>
+                <a href="mailto:jdelgado.student2026@gmail.com" class="hover:text-custom-textLight dark:hover:text-custom-textDark transition-colors text-2xl"><i class="ph ph-envelope-simple"></i></a>
             </div>
             <i class="ph-fill ph-code text-xl"></i>
-            <p data-i18n="footer_text">Diseñado con creatividad.</p>
+            <p data-i18n="footer_text">Ingeniería con propósito. Estética con simplicidad.</p>
             <p class="text-xs mt-2 font-light">© 2026 Joaquín Gallegos Delgado. +51 924 276 893</p>
         </div>
     </footer>
@@ -420,7 +420,7 @@
                 cert_7: "Certificado de Creación de Reportes Convincentes",
                 cert_8: "Engaging Stakeholders for Success",
                 cert_9: "Introducción a la Ciberseguridad",
-                footer_text: "Inspirado en el minimalismo. Diseñado con creatividad"
+                footer_text: "Ingeniería con propósito. Estética con simplicidad."
             },
             en: {
                 nav_brand: "Portfolio.",
@@ -471,7 +471,7 @@
                 cert_7: "Creating Compelling Reports Certificate",
                 cert_8: "Engaging Stakeholders for Success",
                 cert_9: "Introduction to Cybersecurity",
-                footer_text: "Inspired by minimalism. Designed with creativity."
+                footer_text: "Engineering with purpose. Aesthetics with simplicity."
             }
         };
 
@@ -489,7 +489,7 @@
 
                 // Título de categoría
                 const catTitle = document.createElement('h3');
-                catTitle.className = 'text-xl font-semibold mb-6 text-apple-gray';
+                catTitle.className = 'text-xl font-semibold mb-6 text-custom-gray';
                 catTitle.innerText = category.title[currentLang];
                 groupDiv.appendChild(catTitle);
 
@@ -499,12 +499,12 @@
 
                 category.items.forEach(tech => {
                     const card = document.createElement('div');
-                    card.className = 'bg-apple-cardLight dark:bg-apple-cardDark rounded-3xl p-6 flex flex-col items-center justify-center text-center gap-4 cursor-default shadow-sm dark:shadow-none border border-transparent dark:border-gray-800 transition-transform duration-300 hover:-translate-y-1';
+                    card.className = 'bg-custom-cardLight dark:bg-custom-cardDark rounded-3xl p-6 flex flex-col items-center justify-center text-center gap-4 cursor-default shadow-sm dark:shadow-none border border-transparent dark:border-gray-800 transition-transform duration-300 hover:-translate-y-1';
                     
                     // Icono
                     // Localiza el iconDiv de las tarjetas y reemplázalo por este bloque:
                     const iconDiv = document.createElement('div');
-                    iconDiv.className = 'text-4xl mb-1 flex items-center justify-center h-10 w-10 text-apple-textLight dark:text-apple-textDark';
+                    iconDiv.className = 'text-4xl mb-1 flex items-center justify-center h-10 w-10 text-custom-textLight dark:text-custom-textDark';
                     
                     if (tech.icon === 'img-tag') {
                         // Al añadir 'dark:invert' el logo se volverá blanco automáticamente en modo oscuro
@@ -519,14 +519,14 @@
                     // Texto
                     const textDiv = document.createElement('div');
                     const nameSpan = document.createElement('span');
-                    nameSpan.className = 'block font-medium text-sm sm:text-base tracking-tight text-apple-textLight dark:text-apple-textDark';
+                    nameSpan.className = 'block font-medium text-sm sm:text-base tracking-tight text-custom-textLight dark:text-custom-textDark';
                     nameSpan.innerText = tech.name;
                     textDiv.appendChild(nameSpan);
 
                     // Nivel (si tiene)
                     if (tech.level) {
                         const levelSpan = document.createElement('span');
-                        levelSpan.className = 'block text-xs text-apple-gray mt-1 font-light';
+                        levelSpan.className = 'block text-xs text-custom-gray mt-1 font-light';
                         levelSpan.innerText = tech.level[currentLang];
                         textDiv.appendChild(levelSpan);
                     }

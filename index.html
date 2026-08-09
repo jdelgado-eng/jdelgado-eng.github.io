@@ -283,7 +283,15 @@
                         </li>
                         <li class="flex items-center gap-3">
                             <i class="ph-fill ph-check-circle text-xl text-green-500"></i> 
-                            <span class="font-medium text-custom-textLight dark:text-custom-textDark" data-i18n="soft_sk_2">Adaptabilidad a diferentes metodologias y marcos de trabajo</span>
+                            <span class="font-medium text-custom-textLight dark:text-custom-textDark" data-i18n="soft_sk_2">Resolución de tareas de manera individual o colaborativa</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="ph-fill ph-check-circle text-xl text-green-500"></i> 
+                            <span class="font-medium text-custom-textLight dark:text-custom-textDark" data-i18n="soft_sk_3">Adaptabilidad a diferentes metodologias y marcos de trabajo</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="ph-fill ph-check-circle text-xl text-green-500"></i> 
+                            <span class="font-medium text-custom-textLight dark:text-custom-textDark" data-i18n="soft_sk_4">Gestión del Tiempo y Priorización</span>
                         </li>
                     </ul>
                 </div>
@@ -409,7 +417,9 @@
                 lang_en: "Inglés (B1+ Intermedio Avanzado - Cambridge)",
                 skill_title: "Habilidades blandas",
                 soft_sk_1: "Experiencia en proyectos en equipo",
-                soft_sk_2: "Adaptabilidad a diferentes metodologias y marcos de trabajo",
+                soft_sk_2: "Resolución de tareas de manera individual o colaborativa",
+                soft_sk_3: "Adaptabilidad a diferentes metodologias y marcos de trabajo",
+                soft_sk_4: "Gestión del Tiempo y Priorización",
                 cert_title: "Certificaciones.",
                 cert_1: "Certificado de Excel Intermedio",
                 cert_2: "CCNA Introducción a las Redes",
@@ -460,7 +470,9 @@
                 lang_en: "English (B1+ Upper Intermediate - Cambridge)",
                 skill_title: "Soft Skills",
                 soft_sk_1: "Experience in team projects",
-                soft_sk_2: "Adaptability to different methodologies and frameworks",
+                soft_sk_2: "Completing tasks individually or collaboratively",
+                soft_sk_3: "Adaptability to different methodologies and frameworks",
+                soft_sk_4: "Time management and prioritization",
                 cert_title: "Certifications.",
                 cert_1: "Intermediate Excel Certificate",
                 cert_2: "CCNA Introduction to Networks",
@@ -501,8 +513,8 @@
                     const card = document.createElement('div');
                     card.className = 'bg-custom-cardLight dark:bg-custom-cardDark rounded-3xl p-6 flex flex-col items-center justify-center text-center gap-4 cursor-default shadow-sm dark:shadow-none border border-transparent dark:border-gray-800 transition-transform duration-300 hover:-translate-y-1';
                     
-                    // Icono
-                    // Localiza el iconDiv de las tarjetas y reemplázalo por este bloque:
+                    // Iconos
+
                     const iconDiv = document.createElement('div');
                     iconDiv.className = 'text-4xl mb-1 flex items-center justify-center h-10 w-10 text-custom-textLight dark:text-custom-textDark';
                     
@@ -510,7 +522,7 @@
                         // Al añadir 'dark:invert' el logo se volverá blanco automáticamente en modo oscuro
                         iconDiv.innerHTML = `<img src="${tech.src}" class="w-10 h-10 object-contain dark:invert" alt="${tech.name}">`;
                     } else {
-                        // Mantiene tus iconos normales de Devicon y Phosphor
+                        // Mantiene los iconos normales de Devicon y Phosphor
                         iconDiv.innerHTML = `<i class="${tech.icon}"></i>`;
                     }
 

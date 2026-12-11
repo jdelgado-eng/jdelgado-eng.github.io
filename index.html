@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portafolio | Ingeniería de Sistemas</title>
+    <title>Portafolio | Joaquín G. Delgado</title>
     
     <!-- Fuentes: Inter (Similar a SF Pro de Apple) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -123,27 +123,26 @@
     <!-- Navegación Sticky -->
     <nav class="glass-nav fixed top-0 w-full z-50">
         <div class="max-w-6xl mx-auto px-6 h-14 flex items-center justify-between">
-            <a href="#" class="text-sm font-semibold tracking-wide flex items-center gap-2">
+            <a href="#" class="text-sm font-semibold tracking-wide flex items-center gap-2 text-custom-textLight dark:text-custom-textDark">
                 <i class="ph-fill ph-code text-xl"></i>
                 <span data-i18n="nav_brand">Portafolio.</span>
             </a>
             
-            <div class="flex items-center gap-6 text-sm font-medium text-custom-gray">
-                
+            <div class="flex items-center gap-4 sm:gap-6 text-sm font-medium text-custom-gray">
                 <!-- Botón de CV dinámico en el menú superior -->
-                <a href="./cv-joaquín-alessandro-gallegos-delgado.pdf" download class="px-3 py-1.5 bg-gray-900 text-white dark:bg-white dark:text-black rounded-full text-xs font-semibold hover:scale-105 transition-transform flex items-center gap-1.5">
+                <a href="./cv-joaquín-alessandro-gallegos-delgado.pdf" download class="px-3.5 py-2 bg-gray-900 text-white dark:bg-white dark:text-black rounded-full text-xs font-semibold hover:scale-105 transition-transform flex items-center gap-1.5">
                     <i class="ph ph-download-simple text-sm"></i>
                     <span data-i18n="nav_cv">Descargar CV</span>
                 </a>
 
                 <!-- Toggle Idioma -->
-                <button id="langToggle" class="hover:text-custom-textLight dark:hover:text-custom-textDark transition-colors flex items-center gap-1">
+                <button id="langToggle" aria-label="Cambiar idioma" class="p-2 hover:text-custom-textLight dark:hover:text-custom-textDark transition-colors flex items-center gap-1">
                     <i class="ph ph-translate text-lg"></i>
                     <span id="langText">EN</span>
                 </button>
                 
                 <!-- Toggle Tema -->
-                <button id="themeToggle" class="hover:text-custom-textLight dark:hover:text-custom-textDark transition-colors">
+                <button id="themeToggle" aria-label="Cambiar tema" class="p-2 hover:text-custom-textLight dark:hover:text-custom-textDark transition-colors">
                     <i id="themeIcon" class="ph ph-moon text-lg"></i>
                 </button>
             </div>
@@ -154,7 +153,7 @@
     <header class="min-h-screen flex flex-col items-center justify-center px-6 pt-20 text-center relative overflow-hidden">
         <div class="reveal max-w-4xl mx-auto">
             <p class="text-custom-gray font-medium tracking-widest uppercase text-xs sm:text-sm mb-4" data-i18n="hero_role">
-                Estudiante de 8.º ciclo de Ingeniería de Sistemas Computacionales
+                Estudiante de 9.º ciclo de Ingeniería de Sistemas Computacionales
             </p>
             <h1 class="text-5xl sm:text-7xl font-bold tracking-tighter mb-6 leading-tight text-gray-900 dark:text-white">
                 <span data-i18n="hero_title_1">Joaquín</span>
@@ -163,25 +162,27 @@
             </h1>
 
             <p class="text-lg sm:text-xl text-custom-gray font-light max-w-3xl mx-auto leading-relaxed mb-8" data-i18n="hero_desc">
-                Estudiante de 8.º ciclo de Ingeniería de Sistemas Computacionales con gran pasión por la tecnología. Experiencia práctica en proyectos de datos e infraestructura, con iniciativa para liderar equipos y asegurar entregas eficientes y documentadas.
+                Estudiante de Ingeniería de Sistemas Computacionales con sólida formación y gran pasión por la tecnología. Capaz de trabajar, aprender y aportar de manera individual y en equipo, con iniciativa y experiencia práctica para liderar grupos de trabajo, asegurando entregas eficientes que siempre estén documentadas.
             </p>
             <div class="flex flex-wrap justify-center gap-4">
                 <a href="mailto:jdelgado.student2026@gmail.com" class="px-6 py-3 bg-custom-textLight dark:bg-custom-textDark text-custom-light dark:text-custom-dark rounded-full font-medium text-sm hover:scale-105 transition-transform shadow-sm" data-i18n="contact_email">Contáctame</a>
-                <a href="https://github.com/jdelgado-eng" target="_blank" class="px-6 py-3 border border-gray-300 dark:border-gray-700 rounded-full font-medium text-sm hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors flex items-center gap-2 text-gray-900 dark:text-white">
+                <a href="https://github.com/jdelgado-eng" target="_blank" rel="noopener noreferrer" class="px-6 py-3 border border-gray-300 dark:border-gray-700 rounded-full font-medium text-sm hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors flex items-center gap-2 text-gray-900 dark:text-white">
                     <i class="ph ph-github-logo text-lg"></i> GitHub
                 </a>
-                <a href="https://www.linkedin.com/in/jdelgado-915786412" target="_blank" class="px-6 py-3 border border-gray-300 dark:border-gray-700 rounded-full font-medium text-sm hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors text-gray-900 dark:text-white" data-i18n="contact_linkedin">LinkedIn</a>
+                <a href="https://www.linkedin.com/in/jdelgado-915786412" target="_blank" rel="noopener noreferrer" class="px-6 py-3 border border-gray-300 dark:border-gray-700 rounded-full font-medium text-sm hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors text-gray-900 dark:text-white" data-i18n="contact_linkedin">LinkedIn</a>
             </div>
         </div>
         
         <!-- Indicador de Scroll -->
         <div class="absolute bottom-12 reveal" style="transition-delay: 0.5s;">
-            <i class="ph ph-caret-down text-2xl text-custom-gray animate-bounce"></i>
+            <a href="#experiencia" class="p-2 inline-block cursor-pointer text-custom-gray hover:text-custom-textLight dark:hover:text-custom-textDark transition-colors" aria-label="Ver proyectos">
+                <i class="ph ph-caret-down text-2xl animate-bounce"></i>
+            </a>
         </div>
     </header>
 
     <!-- Experiencia Section -->
-    <section class="py-32 px-6 bg-white dark:bg-[#000000] transition-colors duration-400">
+    <section id="experiencia" class="py-32 px-6 bg-white dark:bg-[#000000] transition-colors duration-400">
         <div class="max-w-4xl mx-auto">
             <div class="mb-20 reveal text-center md:text-left">
                 <h2 class="text-4xl sm:text-5xl font-bold tracking-tight mb-4 text-gray-900 dark:text-white" data-i18n="exp_title">
@@ -192,6 +193,72 @@
                 </p>
             </div>
 
+            <!-- Proyecto Destacado (Capstone & Tesis): InvestiGAP -->
+            <article class="reveal mb-20 p-8 sm:p-10 rounded-3xl bg-[#f5f5f7] dark:bg-[#1c1c1e] border border-gray-200/80 dark:border-gray-800/80 transition-all duration-400">
+                <!-- Cabecera de metadatos y estado -->
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <span class="text-xs font-semibold uppercase tracking-widest text-blue-600 dark:text-blue-400" data-i18n="feat_badge">
+                            Proyecto Destacado · Capstone & Tesis
+                        </span>
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                            <span data-i18n="feat_status">Prototipo Funcional</span>
+                        </span>
+                    </div>
+                    <span class="text-sm font-medium text-custom-gray" data-i18n="feat_date">
+                        Agosto – Diciembre 2026
+                    </span>
+                </div>
+
+                <!-- Título y rol -->
+                <h3 class="text-3xl sm:text-4xl font-bold tracking-tight text-gray-900 dark:text-white mb-2" data-i18n="feat_title">
+                    InvestiGAP
+                </h3>
+                <h4 class="text-base sm:text-lg font-medium text-gray-600 dark:text-gray-400 mb-6" data-i18n="feat_role">
+                    Autor y Desarrollador Principal | Proyecto Capstone & Tesis de Carrera
+                </h4>
+
+                <!-- Descripción principal -->
+                <p class="text-base sm:text-lg text-gray-700 dark:text-gray-300 font-light leading-relaxed mb-6" data-i18n="feat_summary">
+                    El proyecto más importante de mi formación universitaria: una aplicación web interactiva desarrollada para el curso de Capstone y proyectada como solución base de mi tesis de Ingeniería de Sistemas Computacionales.
+                </p>
+
+                <!-- Puntos clave -->
+                <ul class="space-y-3 text-custom-gray font-light text-base list-none mb-8">
+                    <li class="relative pl-4 before:content-['•'] before:absolute before:left-0 before:text-blue-500" data-i18n="feat_bullet1">
+                        Diseñé y construí el prototipo funcional completo desde la arquitectura inicial hasta su despliegue en producción web con Streamlit.
+                    </li>
+                    <li class="relative pl-4 before:content-['•'] before:absolute before:left-0 before:text-blue-500" data-i18n="feat_bullet2">
+                        Integré control de versiones y documentación estructurada en GitHub para garantizar trazabilidad, reproducibilidad y escalabilidad técnica.
+                    </li>
+                    <li class="relative pl-4 before:content-['•'] before:absolute before:left-0 before:text-blue-500" data-i18n="feat_bullet3">
+                        Actualmente en fase de mejora iterativa continua, validando funcionalidades y rendimiento rumbo a la sustentación oficial de tesis.
+                    </li>
+                </ul>
+
+                <!-- Etiquetas tecnológicas del proyecto -->
+                <div class="flex flex-wrap gap-2 mb-8">
+                    <span class="px-3 py-1 rounded-full text-xs font-medium bg-white dark:bg-black/50 text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-gray-700">Python</span>
+                    <span class="px-3 py-1 rounded-full text-xs font-medium bg-white dark:bg-black/50 text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-gray-700">Streamlit</span>
+                    <span class="px-3 py-1 rounded-full text-xs font-medium bg-white dark:bg-black/50 text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-gray-700">Git & GitHub</span>
+                    <span class="px-3 py-1 rounded-full text-xs font-medium bg-white dark:bg-black/50 text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-gray-700" data-i18n="feat_tag_thesis">SQLite</span>
+                </div>
+
+                <!-- Botones de acción (CTAs) con área táctil cómoda (>= 44px) -->
+                <div class="flex flex-wrap items-center gap-3.5">
+                    <a href="https://investigap.streamlit.app" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-6 py-3 min-h-[44px] bg-gray-900 dark:bg-white text-white dark:text-black rounded-full font-medium text-sm hover:scale-[1.03] transition-transform shadow-sm">
+                        <span data-i18n="feat_cta_demo">Probar Prototipo</span>
+                        <i class="ph ph-arrow-up-right text-base"></i>
+                    </a>
+                    <a href="https://github.com/jdelgado-eng/investigap" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-6 py-3 min-h-[44px] bg-transparent border border-gray-300 dark:border-gray-700 text-gray-900 dark:text-white rounded-full font-medium text-sm hover:bg-gray-200/70 dark:hover:bg-gray-800 transition-colors">
+                        <i class="ph ph-github-logo text-lg"></i>
+                        <span data-i18n="feat_cta_repo">Ver Código en GitHub</span>
+                    </a>
+                </div>
+            </article>
+
+            <!-- Línea de tiempo de los otros proyectos -->
             <div class="space-y-16">
                 <!-- Proyecto 1 -->
                 <div class="reveal border-l-2 border-gray-200 dark:border-gray-800 pl-6 md:pl-10 relative">
@@ -254,14 +321,15 @@
         </div>
     </section>
 
-    <!-- Educación y Certificaciones Section -->
+    <!-- Educación, Habilidades Blandas y Certificaciones Section -->
     <section class="py-32 px-6 bg-white dark:bg-[#000000] transition-colors duration-400 border-b border-gray-200 dark:border-gray-900">
-        <div class="max-w-4xl mx-auto flex flex-col md:flex-row gap-16">
-            <div class="md:w-1/2 reveal">
+        <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-12">
+            <!-- Columna 1: Educación e Idiomas -->
+            <div class="reveal">
                 <h2 class="text-3xl font-bold tracking-tight mb-8 text-gray-900 dark:text-white" data-i18n="edu_title">Educación.</h2>
                 <div class="mb-10 p-6 bg-gray-50 dark:bg-[#1c1c1e] border border-transparent dark:border-gray-800/60 rounded-3xl">
                     <h3 class="text-xl font-semibold mb-1 text-gray-900 dark:text-white" data-i18n="edu_degree">Ingeniería de Sistemas Computacionales</h3>
-                    <p class="text-gray-600 dark:text-gray-400 mb-2">Universidad Privada del Norte</p>
+                    <p class="text-gray-600 dark:text-gray-400 mb-2">Universidad Privada del Norte (UPN)</p>
                     <span class="text-sm text-custom-gray font-medium" data-i18n="edu_date">Julio 2022 – Julio 2027 (8.º ciclo)</span>
                 </div>
                 
@@ -269,54 +337,56 @@
                 <div class="p-6 bg-gray-50 dark:bg-[#1c1c1e] border border-transparent dark:border-gray-800/60 rounded-3xl">
                     <ul class="space-y-4 text-custom-gray">
                         <li class="flex items-center gap-3">
-                            <i class="ph-fill ph-check-circle text-xl text-green-500"></i> 
+                            <i class="ph-fill ph-check-circle text-xl text-green-500 shrink-0"></i> 
                             <span class="font-medium text-custom-textLight dark:text-custom-textDark" data-i18n="lang_es">Español (Nativo)</span>
                         </li>
                         <li class="flex items-center gap-3">
-                            <i class="ph-fill ph-check-circle text-xl text-green-500"></i> 
+                            <i class="ph-fill ph-check-circle text-xl text-green-500 shrink-0"></i> 
                             <span class="font-medium text-custom-textLight dark:text-custom-textDark" data-i18n="lang_en">Inglés (B1+ Avanzado - Cambridge)</span>
                         </li>
                     </ul>
                 </div>
             </div>
             
-            <div class="md:w-1/2 reveal" style="transition-delay: 0.2s;">
+            <!-- Columna 2: Habilidades blandas -->
+            <div class="reveal" style="transition-delay: 0.1s;">
                 <h2 class="text-3xl font-bold tracking-tight mb-8 text-gray-900 dark:text-white" data-i18n="skill_title">Habilidades blandas.</h2>
                 <div class="p-6 bg-gray-50 dark:bg-[#1c1c1e] border border-transparent dark:border-gray-800/60 rounded-3xl">
                     <ul class="space-y-4 text-custom-gray">
-                        <li class="flex items-center gap-3">
-                            <i class="ph-fill ph-check-circle text-xl text-green-500"></i> 
+                        <li class="flex items-start gap-3">
+                            <i class="ph-fill ph-check-circle text-xl text-green-500 mt-0.5 shrink-0"></i> 
                             <span class="font-medium text-custom-textLight dark:text-custom-textDark" data-i18n="soft_sk_1">Experiencia en proyectos en equipo</span>
                         </li>
-                        <li class="flex items-center gap-3">
-                            <i class="ph-fill ph-check-circle text-xl text-green-500"></i> 
+                        <li class="flex items-start gap-3">
+                            <i class="ph-fill ph-check-circle text-xl text-green-500 mt-0.5 shrink-0"></i> 
                             <span class="font-medium text-custom-textLight dark:text-custom-textDark" data-i18n="soft_sk_2">Resolución de tareas de manera individual o colaborativa</span>
                         </li>
-                        <li class="flex items-center gap-3">
-                            <i class="ph-fill ph-check-circle text-xl text-green-500"></i> 
-                            <span class="font-medium text-custom-textLight dark:text-custom-textDark" data-i18n="soft_sk_3">Adaptabilidad a diferentes metodologias y marcos de trabajo</span>
+                        <li class="flex items-start gap-3">
+                            <i class="ph-fill ph-check-circle text-xl text-green-500 mt-0.5 shrink-0"></i> 
+                            <span class="font-medium text-custom-textLight dark:text-custom-textDark" data-i18n="soft_sk_3">Adaptabilidad a diferentes metodologías y marcos de trabajo</span>
                         </li>
-                        <li class="flex items-center gap-3">
-                            <i class="ph-fill ph-check-circle text-xl text-green-500"></i> 
+                        <li class="flex items-start gap-3">
+                            <i class="ph-fill ph-check-circle text-xl text-green-500 mt-0.5 shrink-0"></i> 
                             <span class="font-medium text-custom-textLight dark:text-custom-textDark" data-i18n="soft_sk_4">Gestión del Tiempo y Priorización</span>
                         </li>
                     </ul>
                 </div>
             </div>
             
-            <div class="md:w-1/2 reveal" style="transition-delay: 0.2s;">
-                <h2 class="text-3xl font-bold tracking-tight mb-8" data-i18n="cert_title">Certificaciones.</h2>
+            <!-- Columna 3: Certificaciones -->
+            <div class="reveal" style="transition-delay: 0.2s;">
+                <h2 class="text-3xl font-bold tracking-tight mb-8 text-gray-900 dark:text-white" data-i18n="cert_title">Certificaciones.</h2>
                 <div class="p-6 bg-gray-50 dark:bg-[#1c1c1e] border border-transparent dark:border-gray-800/60 rounded-3xl">
                     <ul class="space-y-4 text-custom-gray font-light">
-                        <li class="flex items-start gap-3"><i class="ph ph-certificate text-xl mt-0.5 text-gray-400"></i> <span data-i18n="cert_1">Certificado de Excel Intermedio</span></li>
-                        <li class="flex items-start gap-3"><i class="ph ph-certificate text-xl mt-0.5 text-gray-400"></i> <span data-i18n="cert_2">CCNA Introducción a las Redes</span></li>
-                        <li class="flex items-start gap-3"><i class="ph ph-certificate text-xl mt-0.5 text-gray-400"></i> <span data-i18n="cert_3">Certificado de Introducción a IoT</span></li>
-                        <li class="flex items-start gap-3"><i class="ph ph-certificate text-xl mt-0.5 text-gray-400"></i> <span data-i18n="cert_4">Certificado de Programación en C</span></li>
-                        <li class="flex items-start gap-3"><i class="ph ph-certificate text-xl mt-0.5 text-gray-400"></i> <span data-i18n="cert_5">Certificado en Linux Essentials</span></li>
-                        <li class="flex items-start gap-3"><i class="ph ph-certificate text-xl mt-0.5 text-gray-400"></i> <span data-i18n="cert_6">Certificado de Introducción a la Ciencia de Datos</span></li>
-                        <li class="flex items-start gap-3"><i class="ph ph-certificate text-xl mt-0.5 text-gray-400"></i> <span data-i18n="cert_7">Creación de Reportes Convincentes</span></li>
-                        <li class="flex items-start gap-3"><i class="ph ph-certificate text-xl mt-0.5 text-gray-400"></i> <span data-i18n="cert_8">Engaging Stakeholders for Success</span></li>
-                        <li class="flex items-start gap-3"><i class="ph ph-certificate text-xl mt-0.5 text-gray-400"></i> <span data-i18n="cert_9">Introducción a la Ciberseguridad</span></li>
+                        <li class="flex items-start gap-3"><i class="ph ph-certificate text-xl mt-0.5 text-gray-400 shrink-0"></i> <span data-i18n="cert_1">Certificado de Excel Intermedio</span></li>
+                        <li class="flex items-start gap-3"><i class="ph ph-certificate text-xl mt-0.5 text-gray-400 shrink-0"></i> <span data-i18n="cert_2">CCNA Introducción a las Redes</span></li>
+                        <li class="flex items-start gap-3"><i class="ph ph-certificate text-xl mt-0.5 text-gray-400 shrink-0"></i> <span data-i18n="cert_3">Certificado de Introducción a IoT</span></li>
+                        <li class="flex items-start gap-3"><i class="ph ph-certificate text-xl mt-0.5 text-gray-400 shrink-0"></i> <span data-i18n="cert_4">Certificado de Programación en C</span></li>
+                        <li class="flex items-start gap-3"><i class="ph ph-certificate text-xl mt-0.5 text-gray-400 shrink-0"></i> <span data-i18n="cert_5">Certificado en Linux Essentials</span></li>
+                        <li class="flex items-start gap-3"><i class="ph ph-certificate text-xl mt-0.5 text-gray-400 shrink-0"></i> <span data-i18n="cert_6">Certificado de Introducción a la Ciencia de Datos</span></li>
+                        <li class="flex items-start gap-3"><i class="ph ph-certificate text-xl mt-0.5 text-gray-400 shrink-0"></i> <span data-i18n="cert_7">Creación de Reportes Convincentes</span></li>
+                        <li class="flex items-start gap-3"><i class="ph ph-certificate text-xl mt-0.5 text-gray-400 shrink-0"></i> <span data-i18n="cert_8">Engaging Stakeholders for Success</span></li>
+                        <li class="flex items-start gap-3"><i class="ph ph-certificate text-xl mt-0.5 text-gray-400 shrink-0"></i> <span data-i18n="cert_9">Introducción a la Ciberseguridad</span></li>
                     </ul>
                 </div>
             </div>
@@ -327,13 +397,13 @@
     <footer class="py-12 border-t border-gray-200 dark:border-gray-800 text-center text-sm text-custom-gray">
         <div class="max-w-6xl mx-auto px-6 flex flex-col items-center justify-center gap-4">
             <div class="flex items-center gap-6 mb-2">
-                <a href="https://github.com/jdelgado-eng" target="_blank" class="hover:text-custom-textLight dark:hover:text-custom-textDark transition-colors text-2xl"><i class="ph ph-github-logo"></i></a>
-                <a href="https://www.linkedin.com/in/jdelgado-915786412" target="_blank" class="hover:text-custom-textLight dark:hover:text-custom-textDark transition-colors text-2xl"><i class="ph ph-linkedin-logo"></i></a>
-                <a href="mailto:jdelgado.student2026@gmail.com" class="hover:text-custom-textLight dark:hover:text-custom-textDark transition-colors text-2xl"><i class="ph ph-envelope-simple"></i></a>
+                <a href="https://github.com/jdelgado-eng" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="hover:text-custom-textLight dark:hover:text-custom-textDark transition-colors text-2xl"><i class="ph ph-github-logo"></i></a>
+                <a href="https://www.linkedin.com/in/jdelgado-915786412" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="hover:text-custom-textLight dark:hover:text-custom-textDark transition-colors text-2xl"><i class="ph ph-linkedin-logo"></i></a>
+                <a href="mailto:jdelgado.student2026@gmail.com" aria-label="Email" class="hover:text-custom-textLight dark:hover:text-custom-textDark transition-colors text-2xl"><i class="ph ph-envelope-simple"></i></a>
             </div>
             <i class="ph-fill ph-code text-xl"></i>
-            <p data-i18n="footer_text">Ingeniería con propósito. Estética con simplicidad.</p>
-            <p class="text-xs mt-2 font-light">© 2026 Joaquín Gallegos Delgado. +51 924 276 893</p>
+            <p data-i18n="footer_text">Ingeniería con propósito.</p>
+            <p class="text-xs mt-2 font-light">© 2026 Joaquín Gallegos Delgado.</p>
         </div>
     </footer>
 
@@ -361,7 +431,7 @@
                     { name: 'MySQL', icon: 'devicon-mysql-plain', level: null },
                     { name: 'T-SQL', icon: 'devicon-microsoftsqlserver-plain', level: null },
                     { name: 'Power BI', icon: 'ph ph-chart-bar', level: null },
-                    { name: 'Excel', icon: 'ph ph-table', level: null }
+                    { name: 'Excel', icon: 'svg-inline', svg: '<svg viewBox="0 0 14 14" class="w-10 h-10" fill="currentColor" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="m 12.7765,2.551 -4.02,0 0,0.744 1.185,0 0,1.177 -1.185,0 0,0.375 1.185,0 0,1.1785 -1.185,0 0,0.3855 1.185,0 0,1.1145 -1.185,0 0,0.4465 1.185,0 0,1.117 -1.185,0 0,0.4465 1.185,0 0,1.1235 -1.185,0 0,0.8195 4.02,0 c 0.0635,-0.019 0.1165,-0.094 0.159,-0.224 C 12.978,11.1235 13,11.017 13,10.9365 L 13,2.687 C 13,2.623 12.978,2.5845 12.9355,2.571 12.893,2.558 12.84,2.551 12.7765,2.551 Z m -0.5215,8.107 -1.9285,0 0,-1.1225 1.9285,0 0,1.1235 0,-0.001 z m 0,-1.569 -1.9285,0 0,-1.1175 1.9285,0 0,1.1175 z m 0,-1.564 -1.9285,0 0,-1.1095 1.9285,0 0,1.1105 0,-10e-4 z m 0,-1.5 -1.9285,0 0,-1.177 1.9285,0 0,1.1775 0,-5e-4 z m 0,-1.5595 -1.9285,0 0,-1.17 1.9285,0 0,1.1775 0,-0.0075 z M 1,2.3655 1,11.666 8.08,12.8905 8.08,1.1095 1,2.3695 1,2.3655 Z M 5.1965,9.401 C 5.1695,9.328 5.0425,9.018 4.8175,8.4695 4.593,7.9215 4.4575,7.6025 4.418,7.5115 l -0.0125,0 L 3.646,9.319 2.631,9.2505 l 1.204,-2.25 -1.1025,-2.25 1.035,-0.0545 0.684,1.7605 0.0135,0 L 5.2375,4.616 6.307,4.5485 5.0335,6.9835 6.346,9.4675 5.1965,9.4 l 0,10e-4 z"/></svg>', level: null }
                 ]
             },
             {
@@ -389,14 +459,30 @@
             es: {
                 nav_brand: "Portafolio.",
                 nav_cv: "Descargar CV",
-                hero_role: "Estudiante de 8.º ciclo de Ingeniería de Sistemas Computacionales",
+                hero_role: "Estudiante de 9.º ciclo de Ingeniería de Sistemas Computacionales",
                 hero_title_1: "Joaquín",
                 hero_title_2: "G. Delgado",
-                hero_desc: "Estudiante de Ingeniería de Sistemas con sólida formación y gran pasión por la tecnología. Experiencia práctica creando soluciones End-to-End con datos y redes, aplicando métodos estratégicos y liderazgo para garantizar entregas analíticas, seguras y eficientes.",
+                hero_desc: "Estudiante de Ingeniería de Sistemas Computacionales con sólida formación y gran pasión por la tecnología. Capaz de trabajar, aprender y aportar de manera individual y en equipo, con iniciativa y experiencia práctica para liderar grupos de trabajo, asegurando entregas eficientes que siempre estén documentadas.",
                 contact_email: "Contáctame",
                 contact_linkedin: "LinkedIn",
                 exp_title: "Proyectos & Experiencia.",
                 exp_desc: "Desarrollo técnico y analítico en soluciones de datos, seguridad e infraestructura.",
+
+                // Proyecto Destacado: InvestiGAP
+                feat_badge: "Proyecto Destacado · Capstone & Tesis",
+                feat_status: "Prototipo Funcional",
+                feat_date: "Agosto – Diciembre 2026",
+                feat_title: "InvestiGAP",
+                feat_role: "Autor y Desarrollador Principal | Proyecto Capstone & Tesis de Carrera",
+                feat_summary: "El proyecto más importante de mi formación universitaria: una aplicación web interactiva desarrollada para el curso de Capstone y proyectada como solución base de mi tesis de Ingeniería de Sistemas Computacionales.",
+                feat_bullet1: "Diseñé y construí el prototipo funcional completo desde la arquitectura inicial hasta su despliegue en producción web con Streamlit.",
+                feat_bullet2: "Integré control de versiones y documentación estructurada en GitHub para garantizar trazabilidad, reproducibilidad y escalabilidad técnica.",
+                feat_bullet3: "Actualmente en fase de mejora iterativa continua, validando funcionalidades y rendimiento rumbo a la sustentación oficial de tesis.",
+                feat_tag_thesis: "SQLite",
+                feat_cta_demo: "Probar Prototipo",
+                feat_cta_repo: "Ver Código en GitHub",
+
+                // Proyectos anteriores
                 exp1_date: "Junio – Julio 2026",
                 exp1_role: "Desarrollador de Soluciones de Datos End-to-End",
                 exp1_title: "Sistema de Inteligencia de Precios en Retail | Proyecto Independiente",
@@ -419,14 +505,14 @@
                 stack_desc: "Herramientas de nivel profesional que utilizo para construir desde la base.",
                 edu_title: "Educación.",
                 edu_degree: "Ingeniería de Sistemas Computacionales",
-                edu_date: "Julio 2022 – Julio 2027 (8.º ciclo)",
+                edu_date: "Julio 2022 – Julio 2027 (9.º ciclo)",
                 lang_title: "Idiomas.",
                 lang_es: "Español (Nativo)",
                 lang_en: "Inglés (B1+ Intermedio Avanzado - Cambridge)",
                 skill_title: "Habilidades blandas.",
                 soft_sk_1: "Experiencia en proyectos en equipo",
                 soft_sk_2: "Resolución de tareas de manera individual o colaborativa",
-                soft_sk_3: "Adaptabilidad a diferentes metodologias y marcos de trabajo",
+                soft_sk_3: "Adaptabilidad a diferentes metodologías y marcos de trabajo",
                 soft_sk_4: "Gestión del Tiempo y Priorización",
                 cert_title: "Certificaciones.",
                 cert_1: "Certificado de Excel Intermedio",
@@ -438,19 +524,35 @@
                 cert_7: "Certificado de Creación de Reportes Convincentes",
                 cert_8: "Engaging Stakeholders for Success",
                 cert_9: "Introducción a la Ciberseguridad",
-                footer_text: "Ingeniería con propósito. Estética con simplicidad."
+                footer_text: "Ingeniería con propósito."
             },
             en: {
                 nav_brand: "Portfolio.",
                 nav_cv: "Download CV",
-                hero_role: "8th-cycle Computer Systems Engineering Student",
+                hero_role: "9th-cycle Computer Systems Engineering Student",
                 hero_title_1: "Joaquín",
                 hero_title_2: "G. Delgado",
-                hero_desc: "Computer Systems Engineering student with solid background and passion for technology. Hands-on experience building End-to-End data and network solutions, applying strategic methods and leadership to ensure secure, efficient, and analytical deliveries.",
+                hero_desc: "Computer Systems Engineering student with a strong educational background and a deep passion for technology. Capable of working, learning, and contributing both independently and as part of a team; possesses the initiative and practical experience to lead work groups, ensuring efficient, well-documented deliverables.",
                 contact_email: "Contact me",
                 contact_linkedin: "LinkedIn",
                 exp_title: "Projects & Experience.",
                 exp_desc: "Technical and analytical development in data solutions, security, and infrastructure.",
+                
+                // Featured Project: InvestiGAP
+                feat_badge: "Featured Project · Capstone & Thesis",
+                feat_status: "Live Prototype",
+                feat_date: "August – December 2026",
+                feat_title: "InvestiGAP",
+                feat_role: "Lead Author & Developer | Capstone Project & Undergraduate Thesis",
+                feat_summary: "The cornerstone project of my university career: an interactive web application built for my capstone course and serving as the foundation for my Computer Systems Engineering thesis.",
+                feat_bullet1: "Designed and built the functional prototype end-to-end, from initial architecture through live web deployment on Streamlit.",
+                feat_bullet2: "Structured version control and technical documentation on GitHub to ensure traceability, reproducibility, and scalability.",
+                feat_bullet3: "Currently undergoing continuous iterative refinement, validating features and performance ahead of my thesis defense.",
+                feat_tag_thesis: "SQLite",
+                feat_cta_demo: "Try Live Prototype",
+                feat_cta_repo: "View Code on GitHub",
+
+                // Previous Projects
                 exp1_date: "June – July 2026",
                 exp1_role: "End-to-End Data Solutions Developer",
                 exp1_title: "Retail Price Intelligence System | Independent Project",
@@ -473,7 +575,7 @@
                 stack_desc: "Professional-grade tools I use to build from the ground up.",
                 edu_title: "Education.",
                 edu_degree: "Computer Systems Engineering",
-                edu_date: "July 2022 – July 2027 (8th cycle)",
+                edu_date: "July 2022 – July 2027 (9th cycle)",
                 lang_title: "Languages.",
                 lang_es: "Spanish (Native)",
                 lang_en: "English (B1+ Upper Intermediate - Cambridge)",
@@ -492,7 +594,7 @@
                 cert_7: "Creating Compelling Reports Certificate",
                 cert_8: "Engaging Stakeholders for Success",
                 cert_9: "Introduction to Cybersecurity",
-                footer_text: "Engineering with purpose. Aesthetics with simplicity."
+                footer_text: "Engineering with purpose."
             }
         };
 
@@ -528,12 +630,15 @@
                     iconDiv.className = 'text-4xl mb-1 flex items-center justify-center h-10 w-10 text-custom-textLight dark:text-custom-textDark';
                     
                     if (tech.icon === 'img-tag') {
-                        // Al añadir 'dark:invert' el logo se volverá blanco automáticamente en modo oscuro
-                        iconDiv.innerHTML = `<img src="${tech.src}" class="w-10 h-10 object-contain dark:invert" alt="${tech.name}">`;
+                        // 'dark:invert' vuelve blanco el logo en modo oscuro
+                        iconDiv.innerHTML = `<img src="${tech.src}" class="w-10 h-10 object-contain dark:invert">`;
+                    } else if (tech.icon === 'svg-inline') {
+                        iconDiv.innerHTML = tech.svg;
                     } else {
-                        // Mantiene los iconos normales de Devicon y Phosphor
+                        // Iconos normales de Devicon y Phosphor
                         iconDiv.innerHTML = `<i class="${tech.icon}"></i>`;
                     }
+                    
 
 
                     
@@ -589,20 +694,26 @@
         const themeIcon = document.getElementById('themeIcon');
         
         // Verificar preferencia del sistema o localStorage
-        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-            document.documentElement.classList.add('dark');
-            themeIcon.classList.replace('ph-moon', 'ph-sun');
-        } else {
-            document.documentElement.classList.remove('dark');
+        try {
+            if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.classList.add('dark');
+                themeIcon.classList.replace('ph-moon', 'ph-sun');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+        } catch (e) {
+            // Fallback seguro en entornos restringidos
         }
 
         themeToggleBtn.addEventListener('click', () => {
             document.documentElement.classList.toggle('dark');
-            if (document.documentElement.classList.contains('dark')) {
-                localStorage.theme = 'dark';
+            const isDark = document.documentElement.classList.contains('dark');
+            try {
+                localStorage.theme = isDark ? 'dark' : 'light';
+            } catch (e) {}
+            if (isDark) {
                 themeIcon.classList.replace('ph-moon', 'ph-sun');
             } else {
-                localStorage.theme = 'light';
                 themeIcon.classList.replace('ph-sun', 'ph-moon');
             }
         });
